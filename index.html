@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Document Summarizer</title>
+  <meta name="description" content="Drop a document or paste text and get the actual point back in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow glow-one"></div>
+  <div class="bg-glow glow-two"></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Document summary</div>
+    <div class="status">DOCUMENT SUMMARIZER</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">READ LESS. KNOW MORE.</p>
+      <h1>NOBODY'S READING<br>ALL <span>THAT.</span></h1>
+      <p class="subtitle">
+        Drop a file or paste the wall of text. Get the actual point back in seconds —
+        no skimming, no 40 tabs, no cap.
+      </p>
+    </section>
+
+    <section class="app-card">
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload a document">
+        <div class="upload-icon">↥</div>
+        <h2>drop it like it’s hot</h2>
+        <p>.txt · .md · .pdf · .docx — or <span>tap to browse</span></p>
+        <input id="fileInput" type="file" accept=".txt,.md,.pdf,.docx" hidden>
+      </div>
+
+      <div id="filePreview" class="file-preview hidden">
+        <div class="file-meta">
+          <div class="file-icon">FILE</div>
+          <div>
+            <strong id="fileName">document.pdf</strong>
+            <small id="fileSize">0 KB</small>
+          </div>
+        </div>
+        <button id="removeFile" class="icon-btn" title="Remove file" aria-label="Remove file">×</button>
+      </div>
+
+      <div class="or-divider"><span>OR JUST PASTE IT</span></div>
+
+      <textarea id="textInput" placeholder="Paste that essay, article, PDF text, group chat essay — whatever."></textarea>
+
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Summary style">
+          <button class="mode active" data-style="short">short n sweet</button>
+          <button class="mode" data-style="detailed">give me the full tea</button>
+          <button class="mode" data-style="bullets">bullet points</button>
+        </div>
+        <button id="runBtn" class="run-btn">run it <span>✦</span></button>
+      </div>
+
+      <div id="errorBox" class="message error hidden"></div>
+
+      <div id="loading" class="loading hidden">
+        <div class="loader"></div>
+        <div>
+          <strong>summarizing...</strong>
+          <span>the wall of text is getting cooked.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="result-card hidden">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">THE IMPORTANT BITS</p>
+          <h2>YOUR Summarizer
+
+          </h2>
+        </div>
+        <button id="copyBtn" class="secondary-btn">copy</button>
+      </div>
+
+      <div id="summaryText" class="summary-text"></div>
+
+      <div class="stats">
+        <div><span>ORIGINAL</span><strong id="originalWords">—</strong></div>
+        <div><span>SUMMARY</span><strong id="summaryWords">—</strong></div>
+        <div><span>REDUCTION</span><strong id="reduction">—</strong></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="downloadBtn" class="secondary-btn">download .txt</button>
+        <button id="startOverBtn" class="secondary-btn">start over</button>
+      </div>
+    </section>
+
+    <footer>
+      Built for people who have better things to do than read 47 pages.
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs" type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="script.js" type="module"></script>
+</body>
+</html>
